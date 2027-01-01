@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ClientSwitcher from '../components/ClientSwitcher.astro';
+import DiagramFigure from '../components/DiagramFigure.astro';
+import clientsSvg from '../assets/diagrams/clients.svg?raw';
+---
+<BaseLayout
+  title="Install Mirage — Codex, Claude Code, Cursor, and Antigravity"
+  description="Install, verify, update, and troubleshoot Mirage from the verified Acrazie/mirage plugin tree across all four supported coding clients."
+  routePath="/install"
+>
+  <section class="page-hero">
+    <div class="container split">
+      <div>
+        <h1>Install Mirage</h1>
+        <p>
+          Mirage installs directly from one plugin tree with native manifests for Codex, Claude Code, Cursor, and Antigravity. No project configuration file is required.
+        </p>
+        <p class="prefix-note">
+          Always install from <code>Acrazie/mirage</code>. Never overwrite or disable a third-party plugin with the same name.
+        </p>
+      </div>
+      <DiagramFigure
+        svg={clientsSvg}
+        caption="One single-source plugin tree loaded natively by Codex, Claude Code, Cursor, and Antigravity."
+      />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <h2 id="client-install-heading">Choose your client</h2>
+        <p>
+          Commands include installation, update, and fresh-session verification. Deep-link directly using <code>#codex</code>, <code>#claude-code</code>, <code>#cursor</code>, or <code>#antigravity</code>.
+        </p>
+      </div>
+      <ClientSwitcher mode="install" headingId="client-install-heading" />
+    </div>
+  </section>
+
+  <section class="section" id="update-all">
+    <div class="container">
+      <h2>Update all installed CLIs from a checkout</h2>
+      <p style="margin-top: 1rem;">
+        From a local checkout of <code>Acrazie/mirage</code>, update every already-installed Mirage CLI provider (<code>agy</code>, <code>codex</code>, <code>claude</code>) in one command:
+      </p>
+      <pre style="margin-top: 1rem;"><code>bun run update:clients</code></pre>
+      <p style="margin-top: 1rem;">
+        You can also run <code>node scripts/update-mirage.ts</code> directly with <code>--dry-run</code>, <code>--client &lt;antigravity|codex|claude&gt;</code>, <code>--ref &lt;git-ref&gt;</code>, or <code>--json</code>. It updates only already-installed Mirage providers and refuses foreign homonyms and duplicates.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="troubleshooting">
+    <div class="container">
+      <h2>Troubleshooting</h2>
+      <ul class="plain-list">
+        <li>
+          <strong>Duplicate providers:</strong> If two <code>mirage</code> entries appear in your client, resolve the duplicate before continuing.
+        </li>
+        <li>
+          <strong>Diagnostics and repository setup:</strong> Run <code>$mirage:setup</code> (Codex) or <code>/mirage:setup</code> (Claude Code, Cursor, Antigravity) to inspect the active installation, host capabilities, and repository setup in read-only mode before approving local edits.
+        </li>
+        <li>
+          <strong>Shaping complex designs:</strong> Run <code>$mirage:shape</code> (Codex) or <code>/mirage:shape</code> (Claude Code, Cursor, Antigravity) for large or high-stakes designs requiring a two-stage interview and independent review before implementation.
+        </li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

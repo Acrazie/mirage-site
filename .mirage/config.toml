@@ -1,0 +1,21 @@
+version = 1
+
+[specs]
+dir = "docs/specs"
+language = "en"
+pattern = "YYYY/MM/YYYY-MM-DD-subject.md"
+
+[verification]
+check = "bun run check"
+test = "bun run test:sync"
+lint = "bun run check:sync && bun run check:site"
+typecheck = "bun run check:types"
+
+[git]
+default_branch = "main"
+draft_by_default = true
+
+[forge]
+provider = "github"
+merge_method = "merge"
+profile = "solo"

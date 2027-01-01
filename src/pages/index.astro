@@ -1,0 +1,233 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ClientSwitcher from '../components/ClientSwitcher.astro';
+import LifecycleWalkthrough from '../components/LifecycleWalkthrough.astro';
+import DiagramFigure from '../components/DiagramFigure.astro';
+import { CLIENTS } from '../data/clients';
+import bannerWebp from '../assets/mirage-banner.webp?url';
+import bannerPng from '../assets/mirage-banner.png?url';
+import firstTaskSvg from '../assets/diagrams/first-task.svg?raw';
+import overviewSvg from '../assets/diagrams/overview.svg?raw';
+
+const entries = [
+  {
+    name: 'mode',
+    summary: 'Read-only codebase consultations, spec-gated changes, debugging, verification, and PR delivery through internal procedures.',
+    command: 'mode',
+  },
+  {
+    name: 'shape',
+    summary: 'Two-stage hybrid interview, domain vocabulary checks, specification drafting, and one fresh read-only Reviewer pass before approval.',
+    command: 'shape',
+  },
+  {
+    name: 'setup',
+    summary: 'Single-repository audit and approved setup for config, AGENTS.md, PR template, verify skills, and portable DX hooks.',
+    command: 'setup',
+  },
+  {
+    name: 'retro',
+    summary: 'Read-only friction signal harvesting proposing Inverse Pyramid hardening diffs for explicit human approval.',
+    command: 'retro',
+  },
+  {
+    name: 'help',
+    summary: 'Offline guidance covering commands, client prefixes, and host limits. Never executes tasks or edits files.',
+    command: 'help',
+  },
+];
+---
+<BaseLayout
+  title="Mirage — Spec-gated workflow plugin for coding agents"
+  description="Single-source workflow plugin for Codex, Claude Code, Cursor, and Antigravity. Read-only stays read-only; every change waits for reviewed specs and human authorization."
+  routePath="/"
+>
+  <section class="hero" data-section="opening-hero">
+    <div class="container">
+      <div class="hero-text">
+        <h1>Mirage</h1>
+        <p class="hero-lead">
+          A single-source workflow plugin for Codex, Claude Code, Cursor, and Antigravity. Read-only requests leave files untouched. Every change starts with a hashed specification, passes independent review, and waits for your approval before editing.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="/install">Install Mirage</a>
+          <a class="link-quiet" href="https://github.com/Acrazie/mirage">View source on GitHub</a>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <picture>
+          <source srcset={bannerWebp} type="image/webp" />
+          <img
+            src={bannerPng}
+            alt="Mirage twin arches reflected across the horizon"
+            width="1600"
+            height="638"
+            decoding="async"
+          />
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-section="read-only-vs-spec-gated">
+    <div class="container split">
+      <div>
+        <h2>Read-only questions stay read-only</h2>
+        <p style="margin-top: 1rem;">
+          Ask how code works and Mirage inspects files without writing anything. Ask for a change and Mirage drafts a testable specification, freezes its SHA-256 digests, and waits for both spec approval and explicit permission to edit.
+        </p>
+        <p>
+          Changed inputs invalidate consent before the first edit. Approval covers one exact revision, never open-ended scope.
+        </p>
+      </div>
+      <DiagramFigure
+        svg={firstTaskSvg}
+        caption="Read-only consultations end with an explanation; changes wait for both spec approval and implementation permission."
+      />
+    </div>
+  </section>
+
+  <section class="section" id="quick-install" data-section="client-switcher">
+    <div class="container">
+      <div class="section-heading">
+        <h2 id="quick-install-heading">Install for your client</h2>
+        <p>
+          One plugin tree ships native manifests for all four clients with no code generator. Select your client to copy its exact command and prefix.
+        </p>
+      </div>
+      <ClientSwitcher mode="home" headingId="quick-install-heading" />
+    </div>
+  </section>
+
+  <section class="section" id="walkthrough" data-section="lifecycle-walkthrough">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Walk through the lifecycle</h2>
+        <p>
+          Switch between a read-only question and a spec-gated change, or trigger hash drift and the two-failure stop to see where Mirage halts.
+        </p>
+      </div>
+      <LifecycleWalkthrough />
+    </div>
+  </section>
+
+  <section class="section" id="entries" data-section="five-public-entries">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Five public entries</h2>
+        <p>
+          Every command requires explicit invocation and never auto-activates on casual turns. Codex uses <code>$mirage:</code>; Claude Code, Cursor, and Antigravity use <code>/mirage:</code>.
+        </p>
+      </div>
+
+      <ul class="ledger">
+        {entries.map((entry) => (
+          <li class="ledger-row">
+            <span class="ledger-title">{entry.name}</span>
+            <span class="ledger-desc">{entry.summary}</span>
+            <span class="ledger-cmd">$mirage:{entry.command} · /mirage:{entry.command}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="architecture" data-section="architecture-tooling">
+    <div class="container split-wide-left">
+      <DiagramFigure
+        svg={overviewSvg}
+        caption="Five skills coordinate eight internal procedures, two independent roles, and four zero-dependency Native TypeScript tools."
+      />
+      <div>
+        <h2>One plugin, four local tools</h2>
+        <p style="margin-top: 1rem;">
+          Mirage bundles no worker swarms, background loops, or runtime hooks. Its local tools run directly on Native TypeScript with shared path confinement rejecting symlinks and hard links.
+        </p>
+
+        <div class="facts-list">
+          <div>
+            <div class="fact-value">30</div>
+            <div class="fact-label">Functional plugin files</div>
+          </div>
+          <div>
+            <div class="fact-value">4</div>
+            <div class="fact-label">Native client manifests</div>
+          </div>
+          <div>
+            <div class="fact-value">8</div>
+            <div class="fact-label">Internal procedures</div>
+          </div>
+          <div>
+            <div class="fact-value">10</div>
+            <div class="fact-label">On-demand references</div>
+          </div>
+        </div>
+
+        <p style="margin-top: 1.5rem;">
+          Tools: <code>spec-integrity.mts</code>, <code>watch-pr.mts</code>, <code>mirage-config.mts</code>, and <code>retro-signals.mts</code> (plus shared internal module <code>_confined.mts</code>).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="limits" data-section="host-limits-authority">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Honest host limits and human authority</h2>
+        <p>
+          Mirage opens Draft pull requests with <code>autoMergeRequest: null</code> and never marks PRs ready or merges them. Host enforcement of read-only <code>Reviewer</code> isolation varies by client and is reported without exaggeration.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Client</th>
+              <th>Direct writes</th>
+              <th>External connectors</th>
+              <th>Hooks / shell</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {CLIENTS.map((client) => (
+              <tr>
+                <td>{client.name}</td>
+                <td>{client.directWrites}</td>
+                <td>{client.externalConnectors}</td>
+                <td>{client.hooksShell}</td>
+                <td>{client.isolationStatus}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight" data-section="next-step">
+    <div class="container">
+      <h2>Next steps</h2>
+      <ul class="action-list">
+        <li>
+          <a href="/install">Install and update Mirage</a>
+          <p>Client-specific install commands, bulk CLI update helper, and troubleshooting.</p>
+        </li>
+        <li>
+          <a href="/workflows">Explore all seven workflows</a>
+          <p>Investigation, Shape, Design, Build &amp; Debug, Verification, Multiple PRs, and Catch Up.</p>
+        </li>
+        <li>
+          <a href="/reference">Read the reference</a>
+          <p>Public entries, boundaries, Lot C repository guardrails, and upstream links.</p>
+        </li>
+        <li>
+          <a href="https://github.com/Acrazie/mirage">Browse Acrazie/mirage on GitHub</a>
+          <p>Source tree, documentation, release history, and MIT license.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

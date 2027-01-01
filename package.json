@@ -1,0 +1,25 @@
+{
+  "name": "mirage-site",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check:types": "astro check && tsc --noEmit",
+    "check:sync": "bun scripts/sync-mirage.ts --check",
+    "sync:mirage": "bun scripts/sync-mirage.ts",
+    "check:site": "bun scripts/check-site.ts",
+    "test:sync": "bun test scripts/sync-mirage.test.ts",
+    "check": "bun run check:types && bun run check:sync && bun run build && bun run check:site"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/bun": "1.5.0",
+    "@types/node": "26.6.12",
+    "astro": "7.5.8",
+    "node-html-parser": "9.1.0",
+    "typescript": "5.9.3"
+  }
+}

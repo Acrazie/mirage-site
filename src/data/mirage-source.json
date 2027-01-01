@@ -1,0 +1,106 @@
+{
+  "upstream": {
+    "repository": "Acrazie/mirage",
+    "version": "3.5.1",
+    "commit": "515c09b9bd0213a6330f8d92640bbc1eed23ddcd"
+  },
+  "factualDocs": {
+    "mirage/plugin.json": "c805e123c1e0987aee06a781c828571bc26dfa3f4f3c6ad272a86547514d7006",
+    "docs/01-install.md": "03deeb4dd849f3a4d9df4d5bbe24a86d80e7a5909143e344b7b85ae4b99c4686",
+    "docs/02-first-task.md": "ee8ae6120d113254c24cc2bd6fa0721380a4a23b81f6600dfcba915f4a12466b",
+    "docs/03-workflows.md": "aa8a16234c101e9af758f3ddd51e3e1dc00ec25d402957b652cb24982f99d48a",
+    "docs/04-multiple-prs.md": "0d11f610deafc61160b209fdcda3bd74537f6d2cb0d6d0b403667aef615300ab",
+    "docs/05-how-mirage-works.md": "2acd0f9c2bfe3bd608029a5a8affb1995366c9ca5e4196440bd2b349e4cdee8c",
+    "docs/06-reference.md": "d384fcf8ea0e58f7b6f61408d9923cef93b09da9ac7003e0f3ed306eff0bb28b"
+  },
+  "copiedAssets": {
+    "src/assets/mirage.svg": {
+      "upstreamPath": "docs/mirage.svg",
+      "sha256": "472638868dece548aab822e974a28f90612845bbc9655a75cf41fc58ca09a727"
+    },
+    "src/assets/diagrams/first-task.svg": {
+      "upstreamPath": "docs/first-task.svg",
+      "sha256": "66de515c658fd0335074564bc38f4fdbfb09de30bdeab7b340e5ca33ef530df1"
+    },
+    "src/assets/diagrams/approval.svg": {
+      "upstreamPath": "docs/diagrams/approval.svg",
+      "sha256": "10b3026c8b84506324e7a85dbeb3a0134d35f88daa39c93add5069956b640960"
+    },
+    "src/assets/diagrams/build.svg": {
+      "upstreamPath": "docs/diagrams/build.svg",
+      "sha256": "b34074ee15eeb85e82c5f5cb991137ddf40e1f16450b72c3f9199cf6ed9d6726"
+    },
+    "src/assets/diagrams/clients.svg": {
+      "upstreamPath": "docs/diagrams/clients.svg",
+      "sha256": "ffc0407103d5aebbbd603b24f468aac35b25b9c9f7ca6a2e81d9d4bf755a8d22"
+    },
+    "src/assets/diagrams/delivery.svg": {
+      "upstreamPath": "docs/diagrams/delivery.svg",
+      "sha256": "6a9ad41d823e38c46c90303ed3ec41fd5f8238d2fd889548070b488dcc7a524a"
+    },
+    "src/assets/diagrams/design.svg": {
+      "upstreamPath": "docs/diagrams/design.svg",
+      "sha256": "c31da5ac29d31bc62a902b6c839e57c3c0f73050716bc7f8e9c43cea5a928f96"
+    },
+    "src/assets/diagrams/entry.svg": {
+      "upstreamPath": "docs/diagrams/entry.svg",
+      "sha256": "7dbe9a0defebb191565169f4dd46bc1d7ff5478c761c4931d5c8ec48f4724b60"
+    },
+    "src/assets/diagrams/overview.svg": {
+      "upstreamPath": "docs/diagrams/overview.svg",
+      "sha256": "b5dfa75f2d866407edffaf33917747ecf741ccc24998496e2ad614519a07b8f1"
+    },
+    "src/assets/diagrams/routing.svg": {
+      "upstreamPath": "docs/diagrams/routing.svg",
+      "sha256": "86c91b89253c94663a7b116b056edb8fc0ca3a63b8897396ec64c576eeb5c911"
+    },
+    "src/assets/diagrams/verification.svg": {
+      "upstreamPath": "docs/diagrams/verification.svg",
+      "sha256": "55e4c364f19433419111284bf757a935b6c4ab65ed1c3414c00412108ecf56bc"
+    }
+  },
+  "generatedDerivatives": {
+    "src/assets/mirage-banner.webp": {
+      "sourcePath": "docs/mirage-banner.png",
+      "sourceSha256": "55183eea78f2acbdb3f086b97f0d13cee22052836762be921cd4412f582b29b9",
+      "outputSha256": "c3722a2e8271d89d12b31e2ff6ee2b6e3c63e582e83eca787c47776765daf9ef",
+      "maxBytes": 256000
+    },
+    "src/assets/mirage-banner.png": {
+      "sourcePath": "docs/mirage-banner.png",
+      "sourceSha256": "55183eea78f2acbdb3f086b97f0d13cee22052836762be921cd4412f582b29b9",
+      "outputSha256": "a45188700eb971c777569897aca97034f36e65d161e370a085a518d631ecf37b",
+      "maxBytes": 358400
+    },
+    "public/og-image.png": {
+      "sourcePath": "docs/mirage-banner.png",
+      "sourceSha256": "55183eea78f2acbdb3f086b97f0d13cee22052836762be921cd4412f582b29b9",
+      "outputSha256": "a39ce29947100bf3c0e4fbc74cbaa7c13d7dd9682dd12f7f9803cc160266b8d0",
+      "maxBytes": 256000
+    },
+    "public/favicon.svg": {
+      "sourcePath": "docs/mirage.svg",
+      "sourceSha256": "472638868dece548aab822e974a28f90612845bbc9655a75cf41fc58ca09a727",
+      "outputSha256": "472638868dece548aab822e974a28f90612845bbc9655a75cf41fc58ca09a727",
+      "maxBytes": 4096
+    }
+  },
+  "verifiedOutboundPaths": [
+    {
+      "path": "CHANGELOG.md",
+      "type": "blob"
+    },
+    {
+      "path": "LICENSE",
+      "type": "blob"
+    },
+    {
+      "path": "docs/07-contributing.md",
+      "type": "blob"
+    },
+    {
+      "path": "docs/08-verification.md",
+      "type": "blob"
+    }
+  ]
+}

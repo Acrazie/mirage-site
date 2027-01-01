@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 436" role="img" aria-labelledby="build-title build-desc" font-family="'Public Sans', Arial, sans-serif">
+  <title id="build-title">Fix the cause and check the result</title>
+  <desc id="build-desc">After two failed attempts on the same issue, stop and reassess the premise before trying again.</desc>
+  <rect width="800" height="436" fill="#141416"/>
+  <text x="36" y="56" fill="#f5f4f2" font-size="32" font-weight="700" letter-spacing="-1">Fix the cause and check the result</text>
+  <text x="36" y="104" fill="#b5b4b8" font-size="22" font-weight="400">Check consent, spec hash, clean base and scope.</text>
+  <path d="M48 204H632 M336 204V316Q336 324 344 324H384" stroke="#858488" fill="none" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="48" cy="204" r="6" fill="#f5f4f2"/>
+  <text x="36" y="172" fill="#f5f4f2" font-size="23" font-weight="600">Reproduce</text>
+  <text x="36" y="252" fill="#b5b4b8" font-size="22" font-weight="400">See the test fail.</text>
+  <circle cx="336" cy="204" r="6" fill="#f5f4f2"/>
+  <text x="324" y="172" fill="#f5f4f2" font-size="23" font-weight="600">Fix the cause</text>
+  <text x="356" y="252" fill="#b5b4b8" font-size="22" font-weight="400">Test the change.</text>
+  <circle cx="632" cy="204" r="6" fill="#f5f4f2"/>
+  <text x="620" y="172" fill="#f5f4f2" font-size="23" font-weight="600">Run checks</text>
+  <text x="620" y="252" fill="#b5b4b8" font-size="22" font-weight="400">Inspect diff.</text>
+  <circle cx="384" cy="324" r="16" fill="#ff623f"/>
+  <path d="M380 318v12m8-12v12" stroke="#141416" fill="none" stroke-width="4" stroke-linecap="round"/>
+  <text x="416" y="332" fill="#f5f4f2" font-size="23" font-weight="600">Two failed attempts? Stop.</text>
+  <text x="416" y="368" fill="#b5b4b8" font-size="22" font-weight="400">Reassess the premise.</text>
+  <text x="36" y="408" fill="#b5b4b8" font-size="22" font-weight="400">Run focused and full checks. Hand off to the Verifier.</text>
+</svg>

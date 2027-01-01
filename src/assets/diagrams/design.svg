@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 456" role="img" aria-labelledby="design-title design-desc" font-family="'Public Sans', Arial, sans-serif">
+  <title id="design-title">From request to specification</title>
+  <desc id="design-desc">Mirage checks the repository, drafts a testable spec, freezes the inputs and presents the reviewed revision for approval.</desc>
+  <rect width="800" height="456" fill="#141416"/>
+  <text x="36" y="56" fill="#f5f4f2" font-size="32" font-weight="700" letter-spacing="-1">From request to specification</text>
+  <path d="M52 112V376" stroke="#858488" fill="none" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="52" cy="112" r="6" fill="#f5f4f2"/>
+  <text x="80" y="120" fill="#f5f4f2" font-size="23" font-weight="600">Inspect</text>
+  <text x="308" y="120" fill="#b5b4b8" font-size="22" font-weight="400">Read files and map constraints.</text>
+  <text x="308" y="148" fill="#b5b4b8" font-size="22" font-weight="400">Ask only about unresolved choices.</text>
+  <circle cx="52" cy="200" r="6" fill="#f5f4f2"/>
+  <text x="80" y="208" fill="#f5f4f2" font-size="23" font-weight="600">Draft</text>
+  <text x="308" y="208" fill="#b5b4b8" font-size="22" font-weight="400">Set scope, outcomes and rollback.</text>
+  <text x="308" y="236" fill="#b5b4b8" font-size="22" font-weight="400">Give each criterion a counterexample.</text>
+  <circle cx="52" cy="288" r="6" fill="#f5f4f2"/>
+  <text x="80" y="296" fill="#f5f4f2" font-size="23" font-weight="600">Freeze and review</text>
+  <text x="308" y="296" fill="#b5b4b8" font-size="22" font-weight="400">Hash the spec and inputs. If needed,</text>
+  <text x="308" y="324" fill="#b5b4b8" font-size="22" font-weight="400">a Reviewer checks a frozen copy.</text>
+  <circle cx="52" cy="376" r="6" fill="#ff623f"/>
+  <text x="80" y="384" fill="#f5f4f2" font-size="23" font-weight="600">Present</text>
+  <text x="308" y="384" fill="#b5b4b8" font-size="22" font-weight="400">Clear blockers. Show both hashes.</text>
+  <text x="308" y="412" fill="#b5b4b8" font-size="22" font-weight="400">Wait for both human decisions.</text>
+</svg>

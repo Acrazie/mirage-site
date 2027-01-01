@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 464" role="img" aria-labelledby="approval-title approval-desc" font-family="'Public Sans', Arial, sans-serif">
+  <title id="approval-title">Two decisions before the first edit</title>
+  <desc id="approval-desc">Approval covers a specific revision. Implementation also requires explicit permission. Changed inputs invalidate consent.</desc>
+  <rect width="800" height="464" fill="#141416"/>
+  <text x="36" y="56" fill="#f5f4f2" font-size="32" font-weight="700" letter-spacing="-1">Two decisions before the first edit</text>
+  <text x="36" y="116" fill="#f5f4f2" font-size="22" font-weight="500" font-family="Menlo, Consolas, monospace">spec-integrity.mts hash</text>
+  <text x="36" y="152" fill="#b5b4b8" font-size="22" font-weight="400">Freeze the body and manifest SHA-256 digests.</text>
+  <path d="M48 236H440" stroke="#858488" fill="none" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="48" cy="236" r="16" fill="#ff623f"/>
+  <path d="M44 230v12m8-12v12" stroke="#141416" fill="none" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="440" cy="236" r="6" fill="#f5f4f2"/>
+  <text x="36" y="284" fill="#f5f4f2" font-size="23" font-weight="600">Approve the spec</text>
+  <text x="36" y="316" fill="#b5b4b8" font-size="22" font-weight="400">Accept this exact revision.</text>
+  <text x="428" y="284" fill="#f5f4f2" font-size="23" font-weight="600">Authorize implementation</text>
+  <text x="428" y="316" fill="#b5b4b8" font-size="22" font-weight="400">Give permission to edit.</text>
+  <text x="36" y="388" fill="#f5f4f2" font-size="22" font-weight="500" font-family="Menlo, Consolas, monospace">verify-spec</text>
+  <text x="244" y="388" fill="#f5f4f2" font-size="22" font-weight="500" font-family="Menlo, Consolas, monospace">verify-consent</text>
+  <text x="36" y="424" fill="#b5b4b8" font-size="22" font-weight="400">Check both before editing. Changed inputs halt edits.</text>
+</svg>

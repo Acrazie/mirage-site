@@ -1,0 +1,195 @@
+---
+import {
+  createInitialWalkthroughState,
+  getActiveStep,
+  getStepsForState,
+} from '../data/walkthrough';
+
+const initialState = createInitialWalkthroughState();
+const initialSteps = getStepsForState(initialState);
+const initialStep = getActiveStep(initialState);
+---
+<div class="walkthrough" data-walkthrough>
+  <p class="walkthrough-disclosure">
+    Scripted demonstration using real Mirage commands and state rules — not a live LLM session.
+  </p>
+
+  <div class="walkthrough-controls">
+    <div class="control-group" role="group" aria-label="Request path">
+      <button type="button" class="toggle-btn" data-path-btn="read-only" aria-pressed="false">
+        Read-only consultation
+      </button>
+      <button type="button" class="toggle-btn" data-path-btn="spec-gated" aria-pressed="true">
+        Spec-gated change
+      </button>
+    </div>
+
+    <div class="control-group" role="group" aria-label="Scenario">
+      <button type="button" class="toggle-btn" data-scenario-btn="normal" aria-pressed="true">
+        Normal
+      </button>
+      <button type="button" class="toggle-btn" data-scenario-btn="hash-drift" aria-pressed="false">
+        Hash drift
+      </button>
+      <button type="button" class="toggle-btn" data-scenario-btn="two-failures" aria-pressed="false">
+        2-failure stop
+      </button>
+    </div>
+  </div>
+
+  <div class="walkthrough-stage">
+    <ol class="walkthrough-steps" data-walkthrough-steps>
+      {initialSteps.map((step, index) => (
+        <li>
+          <button
+            type="button"
+            class="walkthrough-step-btn"
+            data-step-btn={String(index)}
+            aria-current={index === 0 ? 'step' : undefined}
+          >
+            {step.title}
+          </button>
+        </li>
+      ))}
+    </ol>
+
+    <div>
+      <div class="walkthrough-output" data-walkthrough-output aria-live="polite">
+        <div class="walkthrough-actor" data-walkthrough-actor>Actor: {initialStep.actor}</div>
+        <h3 data-walkthrough-title>{initialStep.title}</h3>
+        <pre><code data-walkthrough-command>{initialStep.command}</code></pre>
+        <p data-walkthrough-detail>{initialStep.detail}</p>
+        <div class="walkthrough-mutation" data-walkthrough-mutation>
+          Filesystem: {initialStep.mutationStatus}
+        </div>
+      </div>
+
+      <div class="walkthrough-nav">
+        <button type="button" class="toggle-btn" data-walkthrough-prev disabled>
+          Previous
+        </button>
+        <span class="walkthrough-counter" data-walkthrough-counter>
+          Step 1 of {initialSteps.length}
+        </span>
+        <button type="button" class="toggle-btn" data-walkthrough-next>
+          Next
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import {
+    canStepNext,
+    canStepPrevious,
+    createInitialWalkthroughState,
+    getActiveStep,
+    getStepsForState,
+    stepNext,
+    stepPrevious,
+    switchPath,
+    switchScenario,
+    type SpecScenario,
+    type WalkthroughPath,
+    type WalkthroughState,
+  } from '../data/walkthrough';
+
+  const roots = Array.from(document.querySelectorAll<HTMLElement>('[data-walkthrough]'));
+
+  for (const root of roots) {
+    let state: WalkthroughState = createInitialWalkthroughState();
+
+    const pathBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-path-btn]'));
+    const scenarioBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-scenario-btn]'));
+    const stepsList = root.querySelector<HTMLOListElement>('[data-walkthrough-steps]');
+    const output = root.querySelector<HTMLElement>('[data-walkthrough-output]');
+    const actorEl = root.querySelector<HTMLElement>('[data-walkthrough-actor]');
+    const titleEl = root.querySelector<HTMLElement>('[data-walkthrough-title]');
+    const cmdEl = root.querySelector<HTMLElement>('[data-walkthrough-command]');
+    const detailEl = root.querySelector<HTMLElement>('[data-walkthrough-detail]');
+    const mutationEl = root.querySelector<HTMLElement>('[data-walkthrough-mutation]');
+    const prevBtn = root.querySelector<HTMLButtonElement>('[data-walkthrough-prev]');
+    const nextBtn = root.querySelector<HTMLButtonElement>('[data-walkthrough-next]');
+    const counterEl = root.querySelector<HTMLElement>('[data-walkthrough-counter]');
+
+    const render = (): void => {
+      const steps = getStepsForState(state);
+      const active = getActiveStep(state);
+
+      for (const btn of pathBtns) {
+        btn.setAttribute('aria-pressed', String(btn.dataset.pathBtn === state.path));
+      }
+
+      for (const btn of scenarioBtns) {
+        const sc = btn.dataset.scenarioBtn as SpecScenario;
+        const isFailure = sc !== 'normal';
+        btn.disabled = state.path === 'read-only' && isFailure;
+        btn.setAttribute('aria-pressed', String(state.scenario === sc));
+      }
+
+      if (stepsList) {
+        stepsList.innerHTML = '';
+        steps.forEach((step, idx) => {
+          const li = document.createElement('li');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'walkthrough-step-btn';
+          btn.dataset.stepBtn = String(idx);
+          btn.textContent = step.title;
+          if (idx === state.stepIndex) {
+            btn.setAttribute('aria-current', 'step');
+          }
+          btn.addEventListener('click', () => {
+            state = { ...state, stepIndex: idx as WalkthroughState['stepIndex'] } as WalkthroughState;
+            render();
+          });
+          li.appendChild(btn);
+          stepsList.appendChild(li);
+        });
+      }
+
+      if (output) output.classList.toggle('is-halt', Boolean(active.isHalt));
+      if (actorEl) actorEl.textContent = `Actor: ${active.actor}`;
+      if (titleEl) titleEl.textContent = active.title;
+      if (cmdEl) cmdEl.textContent = active.command;
+      if (detailEl) detailEl.textContent = active.detail;
+      if (mutationEl) mutationEl.textContent = `Filesystem: ${active.mutationStatus}`;
+      if (prevBtn) prevBtn.disabled = !canStepPrevious(state);
+      if (nextBtn) nextBtn.disabled = !canStepNext(state);
+      if (counterEl) counterEl.textContent = `Step ${state.stepIndex + 1} of ${steps.length}`;
+    };
+
+    for (const btn of pathBtns) {
+      btn.addEventListener('click', () => {
+        const p = btn.dataset.pathBtn as WalkthroughPath;
+        if (p === 'read-only' || p === 'spec-gated') {
+          state = switchPath(state, p);
+          render();
+        }
+      });
+    }
+
+    for (const btn of scenarioBtns) {
+      btn.addEventListener('click', () => {
+        const s = btn.dataset.scenarioBtn as SpecScenario;
+        if (s === 'normal' || s === 'hash-drift' || s === 'two-failures') {
+          state = switchScenario(state, s);
+          render();
+        }
+      });
+    }
+
+    prevBtn?.addEventListener('click', () => {
+      state = stepPrevious(state);
+      render();
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      state = stepNext(state);
+      render();
+    });
+
+    render();
+  }
+</script>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 596" role="img" aria-labelledby="delivery-title delivery-desc" font-family="'Public Sans', Arial, sans-serif">
+  <title id="delivery-title">Which pull requests depend on each other?</title>
+  <desc id="delivery-desc">B targets A. C targets the integration branch independently. Mirage monitors drafts while people decide when to mark them ready and merge.</desc>
+  <rect width="800" height="596" fill="#141416"/>
+  <text x="36" y="56" fill="#f5f4f2" font-size="32" font-weight="700" letter-spacing="-1">Which pull requests depend on each other?</text>
+  <path d="M48 132H744 M152 132V204Q152 212 160 212H412 M412 212V276Q412 284 420 284H488 M608 132V204Q608 212 616 212H668" stroke="#858488" fill="none" stroke-width="2" stroke-linecap="round"/>
+  <text x="36" y="108" fill="#f5f4f2" font-size="23" font-weight="600">Integration branch</text>
+  <circle cx="48" cy="132" r="5" fill="#f5f4f2"/>
+  <circle cx="152" cy="132" r="5" fill="#f5f4f2"/>
+  <circle cx="608" cy="132" r="5" fill="#f5f4f2"/>
+  <circle cx="412" cy="212" r="7" fill="#f5f4f2"/>
+  <circle cx="488" cy="284" r="7" fill="#ff623f"/>
+  <circle cx="668" cy="212" r="7" fill="#f5f4f2"/>
+  <text x="184" y="192" fill="#f5f4f2" font-size="23" font-weight="600">A targets integration</text>
+  <text x="508" y="292" fill="#f5f4f2" font-size="23" font-weight="600">B targets A</text>
+  <text x="568" y="252" fill="#f5f4f2" font-size="20" font-weight="600">C is independent</text>
+  <text x="36" y="352" fill="#f5f4f2" font-size="23" font-weight="600">Mirage</text>
+  <text x="180" y="352" fill="#b5b4b8" font-size="22" font-weight="400">Opens drafts and runs watch-pr.mts.</text>
+  <text x="180" y="392" fill="#f5f4f2" font-size="22" font-weight="500" font-family="Menlo, Consolas, monospace">inspect · watch · assess-transition</text>
+  <text x="180" y="428" fill="#b5b4b8" font-size="22" font-weight="400">Use --until checks, ready or merged.</text>
+  <text x="36" y="492" fill="#f5f4f2" font-size="23" font-weight="600">You</text>
+  <text x="180" y="492" fill="#b5b4b8" font-size="22" font-weight="400">Mark ready and merge. Rebase B after A merges.</text>
+  <text x="180" y="536" fill="#b5b4b8" font-size="22" font-weight="400">Stop on base drift or armed auto-merge.</text>
+</svg>

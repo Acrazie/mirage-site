@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" aria-labelledby="verification-title verification-desc" font-family="'Public Sans', Arial, sans-serif">
+  <title id="verification-title">What did the Verifier establish?</title>
+  <desc id="verification-desc">A fresh Verifier checks each criterion against a clean commit, records one of four outcomes and reports any missing host coverage.</desc>
+  <rect width="800" height="460" fill="#141416"/>
+  <text x="36" y="56" fill="#f5f4f2" font-size="32" font-weight="700" letter-spacing="-1">What did the Verifier establish?</text>
+  <text x="36" y="108" fill="#b5b4b8" font-size="22" font-weight="400">Test the exact commit in a clean checkout. Run all suites.</text>
+  <text x="36" y="140" fill="#b5b4b8" font-size="22" font-weight="400">Compare JUnit reports with test events and Dagger results.</text>
+  <path d="M40 196l6 6 12-14" stroke="#f5f4f2" fill="none" stroke-width="2" stroke-linecap="round"/>
+  <text x="84" y="204" fill="#f5f4f2" font-size="23" font-weight="600">Pass</text>
+  <text x="284" y="204" fill="#b5b4b8" font-size="22" font-weight="400">Evidence confirms the expected result.</text>
+  <path d="M42 242l12 12m0-12-12 12" stroke="#f5f4f2" fill="none" stroke-width="2" stroke-linecap="round"/>
+  <text x="84" y="256" fill="#f5f4f2" font-size="23" font-weight="600">Fail</text>
+  <text x="284" y="256" fill="#b5b4b8" font-size="22" font-weight="400">The result contradicts the criterion.</text>
+  <circle cx="48" cy="300" r="9" fill="#858488"/>
+  <circle cx="48" cy="300" r="7" fill="#141416"/>
+  <text x="84" y="308" fill="#f5f4f2" font-size="23" font-weight="600">Unverified</text>
+  <text x="284" y="308" fill="#b5b4b8" font-size="22" font-weight="400">The evidence is insufficient.</text>
+  <path d="M40 352H56" stroke="#f5f4f2" fill="none" stroke-width="2" stroke-linecap="round"/>
+  <text x="84" y="360" fill="#f5f4f2" font-size="23" font-weight="600">Not executed</text>
+  <text x="284" y="360" fill="#b5b4b8" font-size="22" font-weight="400">The check did not run.</text>
+  <text x="36" y="420" fill="#b5b4b8" font-size="22" font-weight="400">Report untested hosts. Fix defects before Ready or merge.</text>
+</svg>

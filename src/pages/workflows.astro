@@ -1,0 +1,170 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DiagramFigure from '../components/DiagramFigure.astro';
+import routingSvg from '../assets/diagrams/routing.svg?raw';
+import designSvg from '../assets/diagrams/design.svg?raw';
+import approvalSvg from '../assets/diagrams/approval.svg?raw';
+import buildSvg from '../assets/diagrams/build.svg?raw';
+import verificationSvg from '../assets/diagrams/verification.svg?raw';
+import deliverySvg from '../assets/diagrams/delivery.svg?raw';
+---
+<BaseLayout
+  title="Mirage Workflows — Investigation to Draft PR"
+  description="How Mirage routes requests across Investigation, Shape, Design, Build & Debug, Verification, Multiple PRs, and Catch Up."
+  routePath="/workflows"
+>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Mirage Workflows</h1>
+      <p>
+        Mirage classifies each explicit request and loads only the internal procedures and on-demand references needed for that task.
+      </p>
+      <p class="prefix-note">
+        Prefixes: Codex uses <code>$mirage:</code>; Claude Code, Cursor, and Antigravity use <code>/mirage:</code>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="investigation">
+    <div class="container split">
+      <div>
+        <h2>Investigation</h2>
+        <p style="margin-top: 1rem;">
+          Ask a plain question when you want analysis without modifying files. Mirage traces real code paths, cites observed files, and separates facts from hypotheses.
+        </p>
+        <pre class="wrap" style="margin-top: 1rem;"><code>$mirage:mode Trace how configuration files are loaded and where validation errors are raised.</code></pre>
+      </div>
+      <DiagramFigure
+        svg={routingSvg}
+        caption="Mode routes each request by intent without modifying files for read-only questions."
+      />
+    </div>
+  </section>
+
+  <section class="section" id="shape">
+    <div class="container">
+      <h2>Shape</h2>
+      <p style="margin-top: 1rem;">
+        Use <code>$mirage:shape</code> or <code>/mirage:shape</code> for large, complex, or high-stakes designs requiring deep human alignment before implementation.
+      </p>
+      <ul class="plain-list">
+        <li><strong>Two-stage hybrid interview:</strong> Open framing when the problem is vague, followed by decision-tree frontier rounds in the two-block layout while verifying repository facts directly.</li>
+        <li><strong>Optional <code>docs/domain.md</code>:</strong> Records canonical vocabulary and cross-cutting invariants only after exact diff preview and explicit approval before hashing.</li>
+        <li><strong>Direct draft and single Reviewer:</strong> Authors the specification under <code>docs/specs/</code> (or configured <code>[specs].dir</code>) and runs one fresh read-only Reviewer before handing off to <code>mode</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="design">
+    <div class="container">
+      <div class="split">
+        <div>
+          <h2>Design</h2>
+          <p style="margin-top: 1rem;">
+            Every product change starts with a versioned specification. Mirage scans prior specs across years, checks for conflicts and overlooked edge cases, and documents dispositions in <strong>Prior decisions</strong>.
+          </p>
+          <p>
+            <code>spec-integrity.mts</code> binds body and input-manifest SHA-256 digests so post-approval drift halts edits immediately. Spec approval and implementation authorization remain two distinct human decisions.
+          </p>
+        </div>
+        <DiagramFigure
+          svg={designSvg}
+          caption="Mirage checks prior decisions, authors a testable specification, freezes inputs, and waits for review and approval."
+        />
+      </div>
+
+      <DiagramFigure
+        svg={approvalSvg}
+        caption="Both spec approval and explicit implementation authorization are verified before the first edit."
+      />
+    </div>
+  </section>
+
+  <section class="section" id="build-and-debug">
+    <div class="container split">
+      <div>
+        <h2>Build &amp; Debug</h2>
+        <p style="margin-top: 1rem;">
+          After both grants are verified, Mirage reproduces the issue when safe and practical, applies the smallest complete root-cause fix, and runs local verification checks.
+        </p>
+        <p>
+          If two attempts on the same problem fail, Mirage stops patching symptoms, re-evaluates its root premise, and reports findings instead of looping blindly. No workers, swarms, or autonomous background loops are spawned.
+        </p>
+      </div>
+      <DiagramFigure
+        svg={buildSvg}
+        caption="Two failed attempts trigger a premise stop instead of blind symptom patching."
+      />
+    </div>
+  </section>
+
+  <section class="section" id="verification">
+    <div class="container split-wide-left">
+      <DiagramFigure
+        svg={verificationSvg}
+        caption="A fresh Verifier evaluates each criterion against the clean commit and reports any unverified limit."
+      />
+      <div>
+        <h2>Verification</h2>
+        <p style="margin-top: 1rem;">
+          Before delivery, a fresh <code>Verifier</code> checks every acceptance criterion against the clean revision and records <code>Pass</code>, <code>Fail</code>, <code>Unverified</code>, or <code>Not executed</code>.
+        </p>
+        <p>
+          The same Verifier inspects the diff for risky or uncertain changes and explicit review requests, and explicitly flags any unverified host or external limit.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="multiple-prs">
+    <div class="container split">
+      <div>
+        <h2>Multiple PRs</h2>
+        <p style="margin-top: 1rem;">
+          Mirage distinguishes dependent stacks (<code>A–B</code>, where <code>B</code> targets <code>A</code>'s branch) from independent parallel PRs (<code>C</code> targeting the integration branch).
+        </p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Mode</th>
+                <th>Behavior</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>inspect</code></td>
+                <td>Queries PR state, draft status, required checks, and auto-merge state via read-only <code>gh</code> GraphQL.</td>
+              </tr>
+              <tr>
+                <td><code>watch</code></td>
+                <td>Polls within explicit bounds until checks finish, PR is ready, or PR is merged, failing closed on errors or timeouts.</td>
+              </tr>
+              <tr>
+                <td><code>assess-transition</code></td>
+                <td>Checks local worktree alignment, stack bases, and armed auto-merge/queue state before authorizing transitions.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <DiagramFigure
+        svg={deliverySvg}
+        caption="Mirage opens Draft PRs and tracks stacks while leaving Ready-for-review and merge strictly human-gated."
+      />
+    </div>
+  </section>
+
+  <section class="section" id="catch-up">
+    <div class="container">
+      <h2>Catch Up</h2>
+      <p style="margin-top: 1rem;">
+        When resuming a branch or pull request after an interruption, run:
+      </p>
+      <pre class="wrap" style="margin-top: 1rem;"><code>$mirage:mode Catch up on this branch and its open PRs.</code></pre>
+      <p style="margin-top: 1rem;">
+        Mirage inspects Git state, open PRs, and active checks without mutating files or arming merges. If an armed auto-merge or merge queue is detected, transitions stay blocked until neutralized by a human.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

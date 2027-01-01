@@ -1,0 +1,12 @@
+---
+interface Props {
+  svg: string;
+  caption?: string;
+}
+
+const { svg, caption } = Astro.props;
+---
+<figure class="diagram-figure">
+  <Fragment set:html={svg} />
+  {caption && <figcaption class="diagram-caption">{caption}</figcaption>}
+</figure>

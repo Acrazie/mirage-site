@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" role="img" aria-labelledby="clients-title clients-desc" font-family="'Public Sans', Arial, sans-serif">
+  <title id="clients-title">One plugin, four clients</title>
+  <desc id="clients-desc">The same plugin ships native manifests for all four clients without a generator. Codex uses a dollar sign and the other clients use a slash.</desc>
+  <rect width="800" height="380" fill="#141416"/>
+  <text x="36" y="56" fill="#f5f4f2" font-size="32" font-weight="700" letter-spacing="-1">One plugin, four clients</text>
+  <path d="M196 184H228 M276 116H236Q228 116 228 124V224Q228 232 236 232H276 M476 116H568 M476 232H568 M568 176H528Q520 176 520 184V280Q520 288 528 288H568" stroke="#858488" fill="none" stroke-width="2" stroke-linecap="round"/>
+  <g transform="translate(36 160) scale(1.5)" fill="#ff623f">
+    <path d="M1 17V12A9 9 0 0 1 16 5.29A9 9 0 0 1 31 12V17H25V12A3 3 0 0 0 19 12V17H13V12A3 3 0 0 0 7 12V17Z"/>
+    <path d="M1 21H7Q7 24 10 24T13 21H19Q19 24 22 24T25 21H31C31 29 21 31 16 26C11 31 1 29 1 21Z"/>
+  </g>
+  <text x="96" y="194" fill="#f5f4f2" font-size="28" font-weight="650" letter-spacing="-1">Mirage</text>
+  <text x="296" y="124" fill="#f5f4f2" font-size="22" font-weight="500" font-family="Menlo, Consolas, monospace">$mirage:mode</text>
+  <text x="296" y="240" fill="#f5f4f2" font-size="22" font-weight="500" font-family="Menlo, Consolas, monospace">/mirage:mode</text>
+  <circle cx="568" cy="116" r="5" fill="#f5f4f2"/>
+  <text x="588" y="124" fill="#f5f4f2" font-size="23" font-weight="600">Codex</text>
+  <circle cx="568" cy="176" r="5" fill="#f5f4f2"/>
+  <text x="588" y="184" fill="#f5f4f2" font-size="23" font-weight="600">Claude Code</text>
+  <circle cx="568" cy="232" r="5" fill="#f5f4f2"/>
+  <text x="588" y="240" fill="#f5f4f2" font-size="23" font-weight="600">Cursor</text>
+  <circle cx="568" cy="288" r="5" fill="#f5f4f2"/>
+  <text x="588" y="296" fill="#f5f4f2" font-size="23" font-weight="600">Antigravity</text>
+  <text x="36" y="348" fill="#b5b4b8" font-size="22" font-weight="400">Use this prefix for mode, shape, setup, retro and help.</text>
+</svg>

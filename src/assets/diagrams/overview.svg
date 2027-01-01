@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 512" role="img" aria-labelledby="overview-title overview-desc" font-family="'Public Sans', Arial, sans-serif">
+  <title id="overview-title">How Mirage works</title>
+  <desc id="overview-desc">Five skills use eight internal procedures and four local TypeScript tools. Two independent roles check the design and the result.</desc>
+  <rect width="800" height="512" fill="#141416"/>
+  <text x="36" y="56" fill="#f5f4f2" font-size="32" font-weight="700" letter-spacing="-1">How Mirage works</text>
+  <g transform="translate(716 20) scale(1.5)" fill="#ff623f">
+    <path d="M1 17V12A9 9 0 0 1 16 5.29A9 9 0 0 1 31 12V17H25V12A3 3 0 0 0 19 12V17H13V12A3 3 0 0 0 7 12V17Z"/>
+    <path d="M1 21H7Q7 24 10 24T13 21H19Q19 24 22 24T25 21H31C31 29 21 31 16 26C11 31 1 29 1 21Z"/>
+  </g>
+  <text x="36" y="130" fill="#f5f4f2" font-size="40" font-weight="600">5</text>
+  <text x="96" y="124" fill="#f5f4f2" font-size="23" font-weight="600">Public skills</text>
+  <text x="316" y="124" fill="#b5b4b8" font-size="22" font-weight="400">mode, shape, setup, retro, help</text>
+  <path d="M36 160H764" stroke="#414145" fill="none" stroke-width="2" stroke-linecap="round"/>
+  <text x="36" y="210" fill="#f5f4f2" font-size="40" font-weight="600">8</text>
+  <text x="96" y="204" fill="#f5f4f2" font-size="23" font-weight="600">Procedures</text>
+  <text x="316" y="204" fill="#b5b4b8" font-size="22" font-weight="400">Investigate, design, plan, develop,</text>
+  <text x="316" y="234" fill="#b5b4b8" font-size="22" font-weight="400">debug, verify, deliver and catch up.</text>
+  <path d="M36 260H764" stroke="#414145" fill="none" stroke-width="2" stroke-linecap="round"/>
+  <text x="36" y="310" fill="#f5f4f2" font-size="40" font-weight="600">2</text>
+  <text x="96" y="304" fill="#f5f4f2" font-size="23" font-weight="600">Independent roles</text>
+  <text x="316" y="304" fill="#b5b4b8" font-size="22" font-weight="400">The Reviewer checks the spec.</text>
+  <text x="316" y="334" fill="#b5b4b8" font-size="22" font-weight="400">The Verifier checks the change.</text>
+  <path d="M36 360H764" stroke="#414145" fill="none" stroke-width="2" stroke-linecap="round"/>
+  <text x="36" y="410" fill="#f5f4f2" font-size="40" font-weight="600">4</text>
+  <text x="96" y="404" fill="#f5f4f2" font-size="23" font-weight="600">TypeScript tools</text>
+  <text x="316" y="404" fill="#b5b4b8" font-size="22" font-weight="400">spec-integrity.mts, watch-pr.mts,</text>
+  <text x="316" y="434" fill="#b5b4b8" font-size="22" font-weight="400">mirage-config.mts, retro-signals.mts</text>
+  <text x="36" y="480" fill="#b5b4b8" font-size="22" font-weight="400">Read-only tasks leave files intact. You approve changes.</text>
+</svg>
