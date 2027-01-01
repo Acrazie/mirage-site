@@ -6,6 +6,7 @@ language = "en"
 pattern = "YYYY/MM/YYYY-MM-DD-subject.md"
 
 [verification]
+skills = ["verify-mirage-site"]
 check = "bun run check"
 test = "bun run test:sync"
 lint = "bun run check:sync && bun run check:site"

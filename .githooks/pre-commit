@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if git diff --cached --name-only | grep -Fxq '.mirage/state.json'; then
+  printf 'pre-commit: refusing to stage .mirage/state.json\n' >&2
+  exit 1
+fi
