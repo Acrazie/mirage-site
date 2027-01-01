@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Page not found — Mirage"
+  description="The requested page could not be found on the Mirage website."
+  routePath="/404"
+  noindex={true}
+>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Page not found</h1>
+      <p>
+        This URL does not match any page on the Mirage website.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <h2>Go back to a known page</h2>
+      <ul class="action-list">
+        <li>
+          <a href="/">Home</a>
+          <p>Overview, client switcher, and scripted lifecycle walkthrough.</p>
+        </li>
+        <li>
+          <a href="/install">Install</a>
+          <p>Commands and troubleshooting for all four clients.</p>
+        </li>
+        <li>
+          <a href="/workflows">Workflows</a>
+          <p>All seven Mirage workflows from investigation to Draft PR.</p>
+        </li>
+        <li>
+          <a href="/reference">Reference</a>
+          <p>Entries, boundaries, Lot C guardrails, and host isolation matrix.</p>
+        </li>
+        <li>
+          <a href="/agents">Agents</a>
+          <p>Machine-readable llms.txt index and full manual.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

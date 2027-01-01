@@ -8,6 +8,7 @@ import clientsSvg from '../assets/diagrams/clients.svg?raw';
   title="Install Mirage — Codex, Claude Code, Cursor, and Antigravity"
   description="Install, verify, update, and troubleshoot Mirage from the verified Acrazie/mirage plugin tree across all four supported coding clients."
   routePath="/install"
+  breadcrumbName="Install"
 >
   <section class="page-hero">
     <div class="container split">
@@ -42,11 +43,11 @@ import clientsSvg from '../assets/diagrams/clients.svg?raw';
   <section class="section" id="update-all">
     <div class="container">
       <h2>Update all installed CLIs from a checkout</h2>
-      <p style="margin-top: 1rem;">
+      <p class="mt-4">
         From a local checkout of <code>Acrazie/mirage</code>, update every already-installed Mirage CLI provider (<code>agy</code>, <code>codex</code>, <code>claude</code>) in one command:
       </p>
-      <pre style="margin-top: 1rem;"><code>bun run update:clients</code></pre>
-      <p style="margin-top: 1rem;">
+      <pre class="mt-4"><code>bun run update:clients</code></pre>
+      <p class="mt-4">
         You can also run <code>node scripts/update-mirage.ts</code> directly with <code>--dry-run</code>, <code>--client &lt;antigravity|codex|claude&gt;</code>, <code>--ref &lt;git-ref&gt;</code>, or <code>--json</code>. It updates only already-installed Mirage providers and refuses foreign homonyms and duplicates.
       </p>
     </div>

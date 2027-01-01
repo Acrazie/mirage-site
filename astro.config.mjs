@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 
-const siteUrl = (process.env.SITE_URL || 'https://mirage-site.pages.dev').replace(/\/+$/, '');
+const siteUrl = (process.env.SITE_URL || 'https://mirage.acrazie.dev').replace(/\/+$/, '');
 
 export default defineConfig({
   site: siteUrl,

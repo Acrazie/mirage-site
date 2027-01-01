@@ -12,6 +12,7 @@
     "sync:mirage": "bun scripts/sync-mirage.ts",
     "check:site": "bun scripts/check-site.ts",
     "test:sync": "bun test scripts/sync-mirage.test.ts",
+    "verify:container": "bun scripts/verify-container.ts",
     "check": "bun run check:types && bun run check:sync && bun run build && bun run check:site"
   },
   "devDependencies": {

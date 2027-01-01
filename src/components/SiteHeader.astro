@@ -1,6 +1,6 @@
 ---
 interface Props {
-  currentPath: '/' | '/install' | '/workflows' | '/reference';
+  currentPath: '/' | '/install' | '/workflows' | '/reference' | '/agents' | '/404';
 }
 
 const { currentPath } = Astro.props;
@@ -8,6 +8,7 @@ const navItems = [
   { href: '/install', label: 'Install' },
   { href: '/workflows', label: 'Workflows' },
   { href: '/reference', label: 'Reference' },
+  { href: '/agents', label: 'Agents' },
   { href: 'https://github.com/Acrazie/mirage', label: 'GitHub', external: true },
 ];
 ---
