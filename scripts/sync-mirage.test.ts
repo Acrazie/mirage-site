@@ -19,6 +19,7 @@ import {
   validateHtmlCspHygiene,
   validateLlmsFullTxt,
   validateLlmsTxt,
+  validateSitemapXml,
 } from './check-site.ts';
 import { CLIENTS, resolveInitialClient } from '../src/data/clients.ts';
 import {
@@ -286,7 +287,12 @@ function buildHomeHtml(opts: {
       </section>
       <section data-section="architecture-snapshot">
         <h2>Architecture</h2>
-        <div>30 Functional plugin files 4 Native client manifests 8 Internal procedures 4 Native TS tools</div>
+        <div class="facts-list">
+          <div><div class="fact-value">30</div><div class="fact-label">Functional plugin files</div></div>
+          <div><div class="fact-value">4</div><div class="fact-label">Native client manifests</div></div>
+          <div><div class="fact-value">8</div><div class="fact-label">Internal procedures</div></div>
+          <div><div class="fact-value">4</div><div class="fact-label">Native TS tools</div></div>
+        </div>
         <p>Human-gated Draft PRs. See <a href="/reference#isolation-matrix">isolation matrix</a>.</p>
       </section>
       <section data-section="explore-more" ${opts.extraWalkthroughWrapper ? 'data-walkthrough' : ''}>
@@ -535,14 +541,36 @@ describe('home word-count and CSP helpers (AC-11, AC-13, AC-14)', () => {
     expect(() => validateHomeDoc(parse(buildHomeHtml({ omitSwitcherIntro: true })))).toThrow(/exactly 1/);
   });
 
-  test('validateHtmlCspHygiene rejects inline style, <style>, on* handlers, and inline scripts', () => {
+  test('validateHtmlCspHygiene rejects inline style, <style>, on* handlers, bad module srcs, and inline scripts', () => {
     expect(() =>
       validateHtmlCspHygiene(parse('<div><script type="application/ld+json">{}</script><script type="module" src="/_astro/a.js"></script></div>'), '/')
     ).not.toThrow();
+    expect(() => validateHtmlCspHygiene(parse('<script type="module" src="/_astro/bad.css"></script>'), '/')).toThrow(/Forbidden inline or external/);
+    expect(() => validateHtmlCspHygiene(parse('<script type="module" src="/_astro/../other.js"></script>'), '/')).toThrow(/Forbidden inline or external/);
     expect(() => validateHtmlCspHygiene(parse('<p style="color:red">x</p>'), '/')).toThrow(/inline style/);
     expect(() => validateHtmlCspHygiene(parse('<style>.a{}</style>'), '/')).toThrow(/<style>/);
     expect(() => validateHtmlCspHygiene(parse('<svg onclick="alert(1)"></svg>'), '/')).toThrow(/event handler/);
     expect(() => validateHtmlCspHygiene(parse('<script>alert(1)</script>'), '/')).toThrow(/Forbidden inline/);
+  });
+
+  test('validateSitemapXml rejects unclosed XML and accepts hostnames containing 404 while excluding /404 paths', () => {
+    const valid = (base: string) =>
+      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+      ['/', '/install', '/workflows', '/reference', '/agents']
+        .map((r) => `  <url>\n    <loc>${base}${r}</loc>\n  </url>`)
+        .join('\n') +
+      '\n</urlset>\n';
+
+    expect(() => validateSitemapXml(valid('https://404.example.test'), 'https://404.example.test')).not.toThrow();
+    expect(() => validateSitemapXml(valid(DEFAULT_SITE_URL).replace('</urlset>', ''), DEFAULT_SITE_URL)).toThrow(/closed <urlset>/);
+    expect(() =>
+      validateSitemapXml(valid(DEFAULT_SITE_URL).replace('/agents', '/404.html'), DEFAULT_SITE_URL)
+    ).toThrow(/exclude 404 paths/);
+  });
+
+  test('validateHomeDoc rejects mismatched architecture figure pair', () => {
+    const bad = buildHomeHtml({}).replace('<div class="fact-value">4</div><div class="fact-label">Native TS tools</div>', '<div class="fact-value">9</div><div class="fact-label">Native TS tools</div>');
+    expect(() => validateHomeDoc(parse(bad))).toThrow(/figure #3 mismatch/);
   });
 });
 

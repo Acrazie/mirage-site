@@ -162,11 +162,22 @@ export function validateHomeDoc(homeDoc: HTMLElement): {
   assert(mainTotal >= 1 && mainTotal <= 220, `Home <main> editorial words must be 1..220, got ${mainTotal}`);
 
   const arch = assertExactOne(homeDoc, '[data-section="architecture-snapshot"]', 'architecture-snapshot');
-  const archText = arch.text;
-  for (const fig of ARCHITECTURE_FIGURES) {
-    assert(archText.includes(fig.value), `architecture-snapshot missing figure value ${fig.value}`);
-    assert(archText.includes(fig.label), `architecture-snapshot missing figure label ${fig.label}`);
+  const figureItems = arch.querySelectorAll('.facts-list > div');
+  assert(
+    figureItems.length === ARCHITECTURE_FIGURES.length,
+    `architecture-snapshot expected ${ARCHITECTURE_FIGURES.length} figure pairs, found ${figureItems.length}`
+  );
+  for (let i = 0; i < ARCHITECTURE_FIGURES.length; i++) {
+    const fig = ARCHITECTURE_FIGURES[i]!;
+    const item = figureItems[i]!;
+    const val = item.querySelector('.fact-value')?.text.trim();
+    const label = item.querySelector('.fact-label')?.text.trim();
+    assert(
+      val === fig.value && label === fig.label,
+      `architecture-snapshot figure #${i} mismatch: expected "${fig.value} / ${fig.label}", got "${val ?? ''} / ${label ?? ''}"`
+    );
   }
+  const archText = arch.text;
   assert(/draft prs/i.test(archText), 'architecture-snapshot missing human-gated Draft PRs disclosure');
   const isoLink = arch.querySelector('a[href="/reference#isolation-matrix"]');
   assert(isoLink, 'architecture-snapshot missing link to /reference#isolation-matrix');
@@ -196,8 +207,12 @@ export function validateHtmlCspHygiene(doc: HTMLElement, route: string): void {
     if (type === 'application/ld+json') {
       continue;
     }
+    const validModuleSrc =
+      typeof src === 'string' &&
+      /^\/_astro\/[A-Za-z0-9._-]+\.js$/.test(src) &&
+      !src.includes('..');
     assert(
-      type === 'module' && typeof src === 'string' && src.startsWith('/_astro/'),
+      type === 'module' && validModuleSrc,
       `Forbidden inline or external <script> on ${route} (type="${type}", src="${src ?? ''}")`
     );
   }
@@ -348,12 +363,29 @@ export function validateLlmsFullTxt(content: string, siteUrl: string, version: s
 }
 
 export function validateSitemapXml(xml: string, siteUrl: string): void {
-  assert(
-    xml.includes('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'),
-    'sitemap.xml missing Sitemaps 0.9 namespace'
-  );
-  assert(!xml.includes('404'), 'sitemap.xml must exclude 404.html');
-  const locs = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]!.trim());
+  const trimmed = xml.trim();
+  const rootMatch =
+    /^(?:<\?xml version="1\.0" encoding="UTF-8"\?>\s*)?<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">([\s\S]*)<\/urlset>$/.exec(
+      trimmed
+    );
+  assert(rootMatch, 'sitemap.xml must be well-formed Sitemaps 0.9 XML with closed <urlset>');
+
+  let inner = rootMatch[1]!.trim();
+  const locs: string[] = [];
+  const urlBlockRe = /^<url>\s*<loc>([^<]+)<\/loc>\s*<\/url>/;
+  while (inner.length > 0) {
+    const m = urlBlockRe.exec(inner);
+    assert(m, `sitemap.xml contains malformed XML content near: ${inner.slice(0, 60)}`);
+    const rawLoc = m[1]!.trim();
+    const parsed = new URL(rawLoc);
+    assert(
+      !parsed.pathname.includes('/404'),
+      `sitemap.xml must exclude 404 paths, got ${rawLoc}`
+    );
+    locs.push(rawLoc);
+    inner = inner.slice(m[0].length).trim();
+  }
+
   const expected = [`${siteUrl}/`, `${siteUrl}/install`, `${siteUrl}/workflows`, `${siteUrl}/reference`, `${siteUrl}/agents`];
   assert(locs.length === expected.length, `sitemap.xml expected ${expected.length} <loc> entries, got ${locs.length}`);
   assert(new Set(locs).size === expected.length, 'sitemap.xml contains duplicate <loc> entries');
