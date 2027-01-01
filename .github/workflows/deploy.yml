@@ -1,0 +1,88 @@
+name: Mirage Site CI/CD
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Tests, static build, and container verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: mirage-site-ci-${{ github.event.pull_request.number || github.ref }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: "1.5.0"
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - name: Unit tests before dist/ exists
+        run: bun run test:sync
+      - name: Typecheck, sync check, static build, and site audit
+        run: bun run check
+      - name: Build production container
+        run: docker build --target runtime -t mirage-site-ci .
+      - name: Run 7-class container HTTP verification matrix
+        run: bun run verify:container
+
+  deploy:
+    name: Deploy production through Dokploy
+    needs: check
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production
+    concurrency:
+      group: mirage-site-deploy-production
+      cancel-in-progress: false
+    steps:
+      - name: Trigger Dokploy deployment webhook
+        env:
+          DOKPLOY_DEPLOY_URL: ${{ secrets.DOKPLOY_DEPLOY_URL }}
+          CLOUDFLARE_ACCESS_CLIENT_ID: ${{ secrets.CLOUDFLARE_ACCESS_CLIENT_ID }}
+          CLOUDFLARE_ACCESS_CLIENT_SECRET: ${{ secrets.CLOUDFLARE_ACCESS_CLIENT_SECRET }}
+        run: |
+          set -euo pipefail
+          if [ -z "${DOKPLOY_DEPLOY_URL:-}" ] || [ -z "${CLOUDFLARE_ACCESS_CLIENT_ID:-}" ] || [ -z "${CLOUDFLARE_ACCESS_CLIENT_SECRET:-}" ]; then
+            echo "Missing required Dokploy or Cloudflare Access secret." >&2
+            exit 1
+          fi
+
+          deploy_token="${DOKPLOY_DEPLOY_URL##*/}"
+          echo "::add-mask::$deploy_token"
+
+          payload=$(jq -nc \
+            --arg ref "$GITHUB_REF" \
+            --arg sha "$GITHUB_SHA" \
+            '{ref: $ref, head_commit: {id: $sha, message: "CI passed"}, commits: []}')
+
+          status=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+            --request POST \
+            --header "CF-Access-Client-Id: $CLOUDFLARE_ACCESS_CLIENT_ID" \
+            --header "CF-Access-Client-Secret: $CLOUDFLARE_ACCESS_CLIENT_SECRET" \
+            --header "X-GitHub-Event: push" \
+            --header "Content-Type: application/json" \
+            --data "$payload" \
+            "$DOKPLOY_DEPLOY_URL")
+
+          case "$status" in
+            200|201|202|204)
+              echo "Dokploy webhook accepted (HTTP $status)."
+              ;;
+            *)
+              echo "Dokploy webhook rejected or redirected (HTTP $status)." >&2
+              exit 1
+              ;;
+          esac

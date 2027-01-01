@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import mirageSource from '../data/mirage-source.json';
+import { normalizeSiteUrl } from '../data/mirage-facts';
+
+const siteUrl = normalizeSiteUrl(Astro.site);
+const llmsUrl = `${siteUrl}/llms.txt`;
+const llmsFullUrl = `${siteUrl}/llms-full.txt`;
+---
+<BaseLayout
+  title="Mirage for Agents — llms.txt and Full Reference"
+  description="Machine-readable documentation for coding agents and LLMs evaluating Mirage v3.5.1: concise llms.txt index and self-contained llms-full.txt manual."
+  routePath="/agents"
+  breadcrumbName="Agents"
+>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Mirage for Agents</h1>
+      <p>
+        Give coding agents and LLMs accurate, pinned Mirage facts without scraping HTML pages.
+        Pinned to <code>v{mirageSource.upstream.version}</code> (<code>{mirageSource.upstream.commit}</code>).
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="llms-endpoints">
+    <div class="container">
+      <h2>Machine-readable files</h2>
+
+      <div class="cmd-group mt-5">
+        <div class="cmd-bar">
+          <span class="cmd-label">Concise index — <a href="/llms.txt">/llms.txt</a></span>
+          <button
+            type="button"
+            class="copy-btn"
+            data-copy-btn
+            data-copy-text={llmsUrl}
+            aria-label="Copy llms.txt URL"
+          >
+            Copy
+          </button>
+        </div>
+        <pre class="wrap"><code>{llmsUrl}</code></pre>
+        <div class="copy-status" aria-live="polite" data-copy-status></div>
+      </div>
+
+      <div class="cmd-group mt-5">
+        <div class="cmd-bar">
+          <span class="cmd-label">Complete manual — <a href="/llms-full.txt">/llms-full.txt</a></span>
+          <button
+            type="button"
+            class="copy-btn"
+            data-copy-btn
+            data-copy-text={llmsFullUrl}
+            aria-label="Copy llms-full.txt URL"
+          >
+            Copy
+          </button>
+        </div>
+        <pre class="wrap"><code>{llmsFullUrl}</code></pre>
+        <div class="copy-status" aria-live="polite" data-copy-status></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="what-is-included">
+    <div class="container">
+      <h2>What agents get</h2>
+      <ul class="plain-list">
+        <li><strong><code>llms.txt</code>:</strong> Short Markdown index pointing to <code>llms-full.txt</code>, all five site routes, and canonical upstream guides.</li>
+        <li><strong><code>llms-full.txt</code>:</strong> Self-contained Markdown reference covering all four clients (prefixes, manifests, install/update steps, commands, verification, notes), all five public entries, eight procedures, ten references, two roles, four Native TypeScript tools plus <code>_confined.mts</code>, core boundaries, Lot C guardrails, retired workflows, and the verbatim 3-channel <code>Reviewer</code> isolation matrix.</li>
+        <li><strong>Honest limits:</strong> Preserves <code>Unverified</code> live-session limits and Antigravity's policy-only isolation status verbatim.</li>
+      </ul>
+      <p class="mt-5">
+        Human-readable tables live on <a href="/reference">Reference</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initCopyButtons } from '../scripts/copy-buttons';
+  initCopyButtons();
+</script>

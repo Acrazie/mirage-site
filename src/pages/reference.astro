@@ -2,19 +2,26 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DiagramFigure from '../components/DiagramFigure.astro';
 import { CLIENTS } from '../data/clients';
+import {
+  CORE_BOUNDARIES,
+  LOT_C_GUARDRAILS,
+  PUBLIC_ENTRIES,
+} from '../data/mirage-facts';
+import mirageSource from '../data/mirage-source.json';
 import entrySvg from '../assets/diagrams/entry.svg?raw';
 ---
 <BaseLayout
   title="Mirage Reference — Entries, Boundaries, and Isolation"
   description="Public entries, core boundaries, portable setup Lot C guardrails, 3-channel Reviewer isolation matrix, and upstream Acrazie/mirage guides."
   routePath="/reference"
+  breadcrumbName="Reference"
 >
   <section class="page-hero">
     <div class="container split">
       <div>
         <h1>Mirage Reference</h1>
         <p>
-          Complete summary of Mirage's five public entries, operational boundaries, target-repository guardrails, and client isolation limits at <code>v3.5.1</code>.
+          Complete summary of Mirage's five public entries, operational boundaries, target-repository guardrails, and client isolation limits at <code>v{mirageSource.upstream.version}</code>.
         </p>
         <p class="prefix-note">
           Prefixes: Codex uses <code>$mirage:</code>; Claude Code, Cursor, and Antigravity use <code>/mirage:</code>.
@@ -40,31 +47,13 @@ import entrySvg from '../assets/diagrams/entry.svg?raw';
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td><code>mode</code></td>
-              <td>Understand code, design and plan changes, implement approved work, debug, verify, and deliver PRs using internal procedures and references.</td>
-              <td>Read-only for consultations; spec-gated and human-authorized for changes; no workers or autonomous loops.</td>
-            </tr>
-            <tr>
-              <td><code>shape</code></td>
-              <td>Shape large or complex designs via a two-stage hybrid interview, domain terminology checks, direct spec drafting, and one fresh read-only Reviewer pass.</td>
-              <td>Read-only during interviews; preview-gated <code>docs/domain.md</code> before hashing; never edits product code or implies consent.</td>
-            </tr>
-            <tr>
-              <td><code>setup</code></td>
-              <td>Audit and configure a single Git repository (<code>.mirage/config.toml</code>, <code>AGENTS.md</code>, PR template, <code>verify-*</code> skill, DX hooks, optional GitHub forge rules).</td>
-              <td>Read-only by default; exact preview approval before writes; stops at local edits without auto-committing.</td>
-            </tr>
-            <tr>
-              <td><code>retro</code></td>
-              <td>Harvest recurring friction signals in a single repository and propose Inverse Pyramid hardening diffs.</td>
-              <td>Read-only harvesting by default; updates <code>.mirage/state.json</code> only with <code>--update-state</code>; explicit approval before edits.</td>
-            </tr>
-            <tr>
-              <td><code>help</code></td>
-              <td>Explain commands, invocation syntax, and host limits offline.</td>
-              <td>Strictly read-only, offline, never executes tasks.</td>
-            </tr>
+            {PUBLIC_ENTRIES.map((entry) => (
+              <tr>
+                <td><code>{entry.name}</code></td>
+                <td>{entry.purpose}</td>
+                <td>{entry.boundary}</td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
@@ -75,12 +64,9 @@ import entrySvg from '../assets/diagrams/entry.svg?raw';
     <div class="container">
       <h2>Core boundaries</h2>
       <ul class="plain-list">
-        <li><strong>Explicit invocation:</strong> Mirage commands only run when explicitly invoked.</li>
-        <li><strong>Read-only by default:</strong> <code>help</code> and consultations in <code>mode</code> never write files; <code>shape</code> stays read-only during interviews; <code>setup</code> and <code>retro</code> stay read-only unless writes are explicitly requested and approved.</li>
-        <li><strong>Single-repository scope:</strong> <code>setup</code> and <code>retro</code> target one confirmed Git repository per invocation using the two-block decision-interview format.</li>
-        <li><strong>Independent checks:</strong> Required design review (<code>Reviewer</code>) and verification (<code>Verifier</code>) run in fresh sessions distinct from the implementation author.</li>
-        <li><strong>Human authority:</strong> Scope, spec approval, implementation authorization, Ready-for-review transitions, and merges remain strictly human decisions.</li>
-        <li><strong>Forge scope and degraded mode:</strong> <code>watch-pr.mts</code> targets GitHub.com via read-only <code>gh</code> without modifying auth. When <code>[forge].provider</code> is <code>gitlab</code> or <code>none</code> (or inferred as GitLab), <code>inspect</code> defaults templates to <code>.gitlab/merge_request_templates/Default.md</code>, <code>retro-signals.mts</code> marks <code>ci-failures</code> unsupported while keeping local sources active, and <code>delivery</code> skips <code>gh</code>/<code>glab</code> mutations.</li>
+        {CORE_BOUNDARIES.map((item) => (
+          <li><strong>{item.label}:</strong> {item.detail}</li>
+        ))}
       </ul>
     </div>
   </section>
@@ -88,14 +74,13 @@ import entrySvg from '../assets/diagrams/entry.svg?raw';
   <section class="section" id="guardrails">
     <div class="container">
       <h2>Portable target-repo guardrails (<code>setup</code> Lot C)</h2>
-      <p style="margin-top: 1rem;">
+      <p class="mt-4">
         Mirage bundles zero runtime hooks inside the plugin itself. <code>setup</code> Lot C offers four optional guardrails for target repositories only when absent without overriding an existing hooks tool:
       </p>
       <ul class="plain-list">
-        <li><strong>Commit-message validation:</strong> <code>commit-msg</code> hook or linter checking repository commit conventions.</li>
-        <li><strong>Verification gate:</strong> <code>pre-push</code> or <code>pre-commit</code> check running <code>[verification].check</code>.</li>
-        <li><strong>Protected-branch push guard:</strong> <code>pre-push</code> check blocking direct pushes to <code>[git].default_branch</code>.</li>
-        <li><strong>State-file staging guard:</strong> <code>pre-commit</code> check rejecting accidental staging of <code>.mirage/state.json</code>.</li>
+        {LOT_C_GUARDRAILS.map((item) => (
+          <li><strong>{item.label}:</strong> {item.detail}</li>
+        ))}
       </ul>
     </div>
   </section>
@@ -103,7 +88,7 @@ import entrySvg from '../assets/diagrams/entry.svg?raw';
   <section class="section" id="isolation-matrix">
     <div class="container">
       <h2>Reviewer 3-channel read-only isolation matrix</h2>
-      <p style="margin-top: 1rem;">
+      <p class="mt-4">
         Observed host enforcement for independent design review across direct writes, external connectors, and hooks or shell execution:
       </p>
       <div class="table-wrap">
@@ -136,7 +121,7 @@ import entrySvg from '../assets/diagrams/entry.svg?raw';
   <section class="section-tight" id="upstream-guides">
     <div class="container">
       <h2>Canonical upstream guides on GitHub</h2>
-      <p style="margin-top: 1rem;">
+      <p class="mt-4">
         Contributor tooling, CI internals, deep verification suites, and release notes remain canonical in <code>Acrazie/mirage</code>.
       </p>
       <ul class="action-list">

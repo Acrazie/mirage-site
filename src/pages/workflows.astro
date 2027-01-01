@@ -12,6 +12,7 @@ import deliverySvg from '../assets/diagrams/delivery.svg?raw';
   title="Mirage Workflows — Investigation to Draft PR"
   description="How Mirage routes requests across Investigation, Shape, Design, Build & Debug, Verification, Multiple PRs, and Catch Up."
   routePath="/workflows"
+  breadcrumbName="Workflows"
 >
   <section class="page-hero">
     <div class="container">
@@ -29,10 +30,10 @@ import deliverySvg from '../assets/diagrams/delivery.svg?raw';
     <div class="container split">
       <div>
         <h2>Investigation</h2>
-        <p style="margin-top: 1rem;">
+        <p class="mt-4">
           Ask a plain question when you want analysis without modifying files. Mirage traces real code paths, cites observed files, and separates facts from hypotheses.
         </p>
-        <pre class="wrap" style="margin-top: 1rem;"><code>$mirage:mode Trace how configuration files are loaded and where validation errors are raised.</code></pre>
+        <pre class="wrap mt-4"><code>$mirage:mode Trace how configuration files are loaded and where validation errors are raised.</code></pre>
       </div>
       <DiagramFigure
         svg={routingSvg}
@@ -44,7 +45,7 @@ import deliverySvg from '../assets/diagrams/delivery.svg?raw';
   <section class="section" id="shape">
     <div class="container">
       <h2>Shape</h2>
-      <p style="margin-top: 1rem;">
+      <p class="mt-4">
         Use <code>$mirage:shape</code> or <code>/mirage:shape</code> for large, complex, or high-stakes designs requiring deep human alignment before implementation.
       </p>
       <ul class="plain-list">
@@ -60,7 +61,7 @@ import deliverySvg from '../assets/diagrams/delivery.svg?raw';
       <div class="split">
         <div>
           <h2>Design</h2>
-          <p style="margin-top: 1rem;">
+          <p class="mt-4">
             Every product change starts with a versioned specification. Mirage scans prior specs across years, checks for conflicts and overlooked edge cases, and documents dispositions in <strong>Prior decisions</strong>.
           </p>
           <p>
@@ -84,7 +85,7 @@ import deliverySvg from '../assets/diagrams/delivery.svg?raw';
     <div class="container split">
       <div>
         <h2>Build &amp; Debug</h2>
-        <p style="margin-top: 1rem;">
+        <p class="mt-4">
           After both grants are verified, Mirage reproduces the issue when safe and practical, applies the smallest complete root-cause fix, and runs local verification checks.
         </p>
         <p>
@@ -106,7 +107,7 @@ import deliverySvg from '../assets/diagrams/delivery.svg?raw';
       />
       <div>
         <h2>Verification</h2>
-        <p style="margin-top: 1rem;">
+        <p class="mt-4">
           Before delivery, a fresh <code>Verifier</code> checks every acceptance criterion against the clean revision and records <code>Pass</code>, <code>Fail</code>, <code>Unverified</code>, or <code>Not executed</code>.
         </p>
         <p>
@@ -120,7 +121,7 @@ import deliverySvg from '../assets/diagrams/delivery.svg?raw';
     <div class="container split">
       <div>
         <h2>Multiple PRs</h2>
-        <p style="margin-top: 1rem;">
+        <p class="mt-4">
           Mirage distinguishes dependent stacks (<code>A–B</code>, where <code>B</code> targets <code>A</code>'s branch) from independent parallel PRs (<code>C</code> targeting the integration branch).
         </p>
         <div class="table-wrap">
@@ -158,11 +159,11 @@ import deliverySvg from '../assets/diagrams/delivery.svg?raw';
   <section class="section" id="catch-up">
     <div class="container">
       <h2>Catch Up</h2>
-      <p style="margin-top: 1rem;">
+      <p class="mt-4">
         When resuming a branch or pull request after an interruption, run:
       </p>
-      <pre class="wrap" style="margin-top: 1rem;"><code>$mirage:mode Catch up on this branch and its open PRs.</code></pre>
-      <p style="margin-top: 1rem;">
+      <pre class="wrap mt-4"><code>$mirage:mode Catch up on this branch and its open PRs.</code></pre>
+      <p class="mt-4">
         Mirage inspects Git state, open PRs, and active checks without mutating files or arming merges. If an armed auto-merge or merge queue is detected, transitions stay blocked until neutralized by a human.
       </p>
     </div>

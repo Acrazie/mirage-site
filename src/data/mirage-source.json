@@ -83,6 +83,12 @@
       "sourceSha256": "472638868dece548aab822e974a28f90612845bbc9655a75cf41fc58ca09a727",
       "outputSha256": "472638868dece548aab822e974a28f90612845bbc9655a75cf41fc58ca09a727",
       "maxBytes": 4096
+    },
+    "public/apple-touch-icon.png": {
+      "sourcePath": "docs/mirage.svg",
+      "sourceSha256": "472638868dece548aab822e974a28f90612845bbc9655a75cf41fc58ca09a727",
+      "outputSha256": "e089181de69bf66257bb08da1fafd54effb085ae615a532a7be4f49ec32ed0aa",
+      "maxBytes": 16384
     }
   },
   "verifiedOutboundPaths": [

@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+while read -r _local_ref _local_sha remote_ref _remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    printf 'pre-push: direct pushes to main are blocked; push a feature branch and open a PR\n' >&2
+    exit 1
+  fi
+done
+
+cd "$(dirname "$0")/.."
+exec bun run check

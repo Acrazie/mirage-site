@@ -53,17 +53,37 @@ export const EXPECTED_FACTUAL_DOCS = [
   'docs/06-reference.md',
 ] as const;
 
-export const EXPECTED_DERIVATIVE_BUDGETS: Record<string, number> = {
-  'src/assets/mirage-banner.webp': 256000,
-  'src/assets/mirage-banner.png': 358400,
-  'public/og-image.png': 256000,
-  'public/favicon.svg': 4096,
+export const EXPECTED_COPIED_ASSETS: Record<string, string> = {
+  'src/assets/mirage.svg': 'docs/mirage.svg',
+  'src/assets/diagrams/first-task.svg': 'docs/first-task.svg',
+  'src/assets/diagrams/approval.svg': 'docs/diagrams/approval.svg',
+  'src/assets/diagrams/build.svg': 'docs/diagrams/build.svg',
+  'src/assets/diagrams/clients.svg': 'docs/diagrams/clients.svg',
+  'src/assets/diagrams/delivery.svg': 'docs/diagrams/delivery.svg',
+  'src/assets/diagrams/design.svg': 'docs/diagrams/design.svg',
+  'src/assets/diagrams/entry.svg': 'docs/diagrams/entry.svg',
+  'src/assets/diagrams/overview.svg': 'docs/diagrams/overview.svg',
+  'src/assets/diagrams/routing.svg': 'docs/diagrams/routing.svg',
+  'src/assets/diagrams/verification.svg': 'docs/diagrams/verification.svg',
 };
+
+export const EXPECTED_DERIVATIVE_SPECS: Record<string, { sourcePath: string; maxBytes: number }> = {
+  'src/assets/mirage-banner.webp': { sourcePath: 'docs/mirage-banner.png', maxBytes: 256000 },
+  'src/assets/mirage-banner.png': { sourcePath: 'docs/mirage-banner.png', maxBytes: 358400 },
+  'public/og-image.png': { sourcePath: 'docs/mirage-banner.png', maxBytes: 256000 },
+  'public/favicon.svg': { sourcePath: 'docs/mirage.svg', maxBytes: 4096 },
+  'public/apple-touch-icon.png': { sourcePath: 'docs/mirage.svg', maxBytes: 16384 },
+};
+
+export const EXPECTED_DERIVATIVE_BUDGETS: Record<string, number> = Object.fromEntries(
+  Object.entries(EXPECTED_DERIVATIVE_SPECS).map(([k, v]) => [k, v.maxBytes])
+);
 
 export const SYNC_OWNED_PATHS = [
   'src/assets/',
   'public/favicon.svg',
   'public/og-image.png',
+  'public/apple-touch-icon.png',
   'src/data/mirage-source.json',
 ] as const;
 
@@ -136,33 +156,72 @@ export function validateManifestSchema(raw: unknown): asserts raw is MirageSourc
   }
 
   const copiedAssets = obj.copiedAssets as Record<string, unknown>;
-  if (!copiedAssets || typeof copiedAssets !== 'object' || Object.keys(copiedAssets).length !== 11) {
-    throw new Error('copiedAssets must contain exactly 11 exact SVG copies');
+  const expectedCopiedKeys = Object.keys(EXPECTED_COPIED_ASSETS).sort();
+  if (
+    !copiedAssets ||
+    typeof copiedAssets !== 'object' ||
+    Array.isArray(copiedAssets) ||
+    JSON.stringify(Object.keys(copiedAssets).sort()) !== JSON.stringify(expectedCopiedKeys)
+  ) {
+    throw new Error('copiedAssets must contain the exact 11 expected SVG copy paths');
   }
-  for (const [localPath, entry] of Object.entries(copiedAssets)) {
-    const e = entry as Record<string, unknown>;
-    if (!e || typeof e.upstreamPath !== 'string' || typeof e.sha256 !== 'string' || !SHA256_RE.test(e.sha256)) {
-      throw new Error(`Invalid copiedAssets entry for ${localPath}`);
+  for (const [localPath, expectedUpstream] of Object.entries(EXPECTED_COPIED_ASSETS)) {
+    const e = copiedAssets[localPath] as Record<string, unknown>;
+    if (
+      !e ||
+      e.upstreamPath !== expectedUpstream ||
+      typeof e.sha256 !== 'string' ||
+      !SHA256_RE.test(e.sha256)
+    ) {
+      throw new Error(
+        `Invalid copiedAssets entry for ${localPath}: expected upstreamPath=${expectedUpstream} and valid sha256`
+      );
     }
   }
 
   const derivatives = obj.generatedDerivatives as Record<string, unknown>;
-  if (!derivatives || typeof derivatives !== 'object' || Object.keys(derivatives).length !== 4) {
-    throw new Error('generatedDerivatives must contain exactly 4 web derivatives');
+  const expectedDerivKeys = Object.keys(EXPECTED_DERIVATIVE_SPECS).sort();
+  if (
+    !derivatives ||
+    typeof derivatives !== 'object' ||
+    Array.isArray(derivatives) ||
+    JSON.stringify(Object.keys(derivatives).sort()) !== JSON.stringify(expectedDerivKeys)
+  ) {
+    throw new Error('generatedDerivatives must contain the exact 5 expected web derivative paths');
   }
-  for (const [localPath, expectedMax] of Object.entries(EXPECTED_DERIVATIVE_BUDGETS)) {
+  for (const [localPath, spec] of Object.entries(EXPECTED_DERIVATIVE_SPECS)) {
     const e = derivatives[localPath] as Record<string, unknown>;
     if (
       !e ||
-      typeof e.sourcePath !== 'string' ||
+      e.sourcePath !== spec.sourcePath ||
       typeof e.sourceSha256 !== 'string' ||
       !SHA256_RE.test(e.sourceSha256) ||
       typeof e.outputSha256 !== 'string' ||
       !SHA256_RE.test(e.outputSha256) ||
-      e.maxBytes !== expectedMax
+      e.maxBytes !== spec.maxBytes
     ) {
-      throw new Error(`Invalid generatedDerivatives entry for ${localPath}`);
+      throw new Error(
+        `Invalid generatedDerivatives entry for ${localPath}: expected sourcePath=${spec.sourcePath} and maxBytes=${spec.maxBytes}`
+      );
     }
+  }
+
+  // Enforce single consistent source SHA-256 per upstream source across collections.
+  const mirageSvgSha = (copiedAssets['src/assets/mirage.svg'] as { sha256: string }).sha256;
+  const faviconSourceSha = (derivatives['public/favicon.svg'] as { sourceSha256: string }).sourceSha256;
+  const appleIconSourceSha = (derivatives['public/apple-touch-icon.png'] as { sourceSha256: string }).sourceSha256;
+  if (faviconSourceSha !== mirageSvgSha || appleIconSourceSha !== mirageSvgSha) {
+    throw new Error(
+      'Icon derivative sourceSha256 values must both match copiedAssets["src/assets/mirage.svg"].sha256'
+    );
+  }
+  const bannerWebpSourceSha = (derivatives['src/assets/mirage-banner.webp'] as { sourceSha256: string }).sourceSha256;
+  const bannerPngSourceSha = (derivatives['src/assets/mirage-banner.png'] as { sourceSha256: string }).sourceSha256;
+  const ogSourceSha = (derivatives['public/og-image.png'] as { sourceSha256: string }).sourceSha256;
+  if (bannerWebpSourceSha !== bannerPngSourceSha || bannerWebpSourceSha !== ogSourceSha) {
+    throw new Error(
+      'Banner derivative sourceSha256 values must match across mirage-banner.webp, mirage-banner.png, and public/og-image.png'
+    );
   }
 
   const outbound = obj.verifiedOutboundPaths;
@@ -206,6 +265,13 @@ export function validateDerivativeFormat(localPath: string, buf: Buffer, maxByte
       const height = buf.readUInt32BE(20);
       if (width !== 1200 || height !== 630) {
         throw new Error(`public/og-image.png must be 1200x630, got ${width}x${height}`);
+      }
+    }
+    if (localPath === 'public/apple-touch-icon.png') {
+      const width = buf.readUInt32BE(16);
+      const height = buf.readUInt32BE(20);
+      if (width !== 180 || height !== 180) {
+        throw new Error(`public/apple-touch-icon.png must be 180x180, got ${width}x${height}`);
       }
     }
     return;
